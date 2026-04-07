@@ -1,0 +1,22 @@
+[project]
+name = "book-age-translator"
+version = "0.1.0"
+description = "Translate books into age-appropriate material with ~10x condensation"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.39.0",
+    "click>=8.0",
+    "PyMuPDF>=1.24.0",
+    "ebooklib>=0.18",
+    "mobi>=0.3.3",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "fpdf2>=2.7",
+]
+
+[project.scripts]
+book-age-translator = "book_age_translator.cli:cli"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
