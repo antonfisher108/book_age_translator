@@ -56,18 +56,20 @@ def _sections_from_toc(parse_result: ParseResult, book_id: str) -> list[Section]
     if not pages:
         return []
 
+    # Filter to level 1-2 entries only
+    filtered_toc = [e for e in toc if e.level <= 2]
+
+    if not filtered_toc:
+        return _sections_from_heuristics(parse_result, book_id)
+
     # Build page-number to text index
     page_texts = {p.page_number: p.text for p in pages}
     max_page = max(p.page_number for p in pages)
 
     sections = []
-    for i, entry in enumerate(toc):
-        # Only use top-level entries (level 1) for primary sections
-        if entry.level > 2:
-            continue
-
+    for i, entry in enumerate(filtered_toc):
         start_page = entry.page_number
-        end_page = toc[i + 1].page_number - 1 if i + 1 < len(toc) else max_page
+        end_page = filtered_toc[i + 1].page_number - 1 if i + 1 < len(filtered_toc) else max_page
 
         # Gather text from pages in range
         text_parts = []

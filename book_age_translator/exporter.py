@@ -57,13 +57,11 @@ def export_epub(
             file_name=f"chapter_{t.id[:8]}.xhtml",
             lang="en",
         )
-        ch.content = f"""<?xml version='1.0' encoding='utf-8'?>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head><title>{_escape_html(title)}</title></head>
-<body>
-{chapter_html}
-</body>
-</html>"""
+        ch.content = (
+            f"<html xmlns='http://www.w3.org/1999/xhtml'>"
+            f"<head><title>{_escape_html(title)}</title></head>"
+            f"<body>{chapter_html}</body></html>"
+        ).encode("utf-8")
 
         epub_book.add_item(ch)
         chapters.append(ch)
@@ -103,16 +101,15 @@ def export_pdf(
 
     # Title page
     pdf.set_font("Helvetica", "B", 24)
-    pdf.cell(0, 40, "", ln=True)  # spacer
-    title_text = f"{book.title}"
-    pdf.multi_cell(0, 12, title_text, align="C")
+    pdf.ln(40)  # spacer
+    pdf.multi_cell(0, 12, book.title, align="C")
     pdf.ln(10)
 
     pdf.set_font("Helvetica", "I", 14)
-    pdf.cell(0, 10, f"Adapted for Age {target_age}", ln=True, align="C")
+    pdf.multi_cell(0, 10, f"Adapted for Age {target_age}", align="C")
     if book.author:
         pdf.ln(5)
-        pdf.cell(0, 10, f"Original by {book.author}", ln=True, align="C")
+        pdf.multi_cell(0, 10, f"Original by {book.author}", align="C")
 
     # Chapters
     for t in completed:
