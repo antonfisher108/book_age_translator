@@ -36,7 +36,7 @@ class BookParser(Protocol):
 
 def html_to_text(html: str) -> str:
     """Strip HTML tags, return clean text."""
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(html, "html.parser")
     # Remove script and style elements
     for tag in soup(["script", "style"]):
         tag.decompose()
@@ -58,7 +58,7 @@ def html_to_text(html: str) -> str:
 
 def extract_headings(html: str) -> list[str]:
     """Extract h1/h2/h3 headings from HTML."""
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(html, "html.parser")
     headings = []
     for tag in soup.find_all(["h1", "h2", "h3"]):
         text = tag.get_text(strip=True)

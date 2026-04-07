@@ -60,6 +60,11 @@ class EpubParser:
 
     def _extract_toc(self, toc_items, entries: list[TocEntry], level: int):
         """Recursively extract TOC entries from epub toc structure."""
+        if not isinstance(toc_items, (list, tuple)):
+            # Single item (e.g., a Link object) — wrap in list
+            if hasattr(toc_items, "title"):
+                entries.append(TocEntry(level=level, title=toc_items.title, page_number=len(entries) + 1))
+            return
         for item in toc_items:
             if isinstance(item, tuple):
                 # (section, children)
